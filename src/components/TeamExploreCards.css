@@ -1,0 +1,119 @@
+.team-explore-panel {
+  display: none;
+  pointer-events: auto;
+  box-sizing: border-box;
+  color: #f4f2ec;
+  background: linear-gradient(145deg, rgba(12, 15, 21, .97), rgba(8, 9, 13, .96));
+  border: 1px solid rgba(230, 194, 91, .28);
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .38), inset 0 1px rgba(255, 255, 255, .045);
+  backdrop-filter: blur(18px);
+}
+.team-explore-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin-bottom:22px; }
+.team-explore-eyebrow { color:#d9bb67; font-size:10px; letter-spacing:.19em; font-weight:800; }
+.team-explore-heading h2 { margin:8px 0 5px; font-size:clamp(24px, 3vw, 34px); line-height:1.05; letter-spacing:-.04em; }
+.team-explore-heading h2 span { color:#d9bb67; }
+.team-explore-heading p { margin:0; color:rgba(244,242,236,.62); font-size:13px; }
+.team-explore-count { flex-shrink:0; padding:7px 10px; border:1px solid rgba(255,255,255,.13); border-radius:999px; color:rgba(255,255,255,.65); font-size:10px; letter-spacing:.1em; }
+.team-explore-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.team-explore-card { position:relative; display:flex; min-height:130px; flex-direction:column; align-items:stretch; text-align:left; gap:8px; padding:16px; overflow:hidden; color:#f5f3ed; border:1px solid rgba(255,255,255,.105); border-radius:12px; background:linear-gradient(135deg,rgba(255,255,255,.065),rgba(255,255,255,.018)); cursor:pointer; transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease; }
+.team-explore-card::after { content:""; position:absolute; width:110px; height:110px; right:-45px; bottom:-65px; border-radius:50%; background:rgba(217,187,103,.075); pointer-events:none; }
+.team-explore-card:hover,.team-explore-card:focus-visible { transform:translateY(-3px); border-color:rgba(217,187,103,.62); background:linear-gradient(135deg,rgba(217,187,103,.13),rgba(255,255,255,.035)); outline:none; box-shadow:0 10px 28px rgba(0,0,0,.2); }
+.team-explore-card:active { transform:translateY(-1px) scale(.995); }
+.team-explore-card.is-current { border-color:rgba(217,187,103,.48); background:linear-gradient(135deg,rgba(217,187,103,.12),rgba(255,255,255,.025)); }
+.team-explore-card-top { display:flex; justify-content:space-between; align-items:center; }
+.team-explore-code { color:rgba(244,242,236,.43); font-size:10px; letter-spacing:.12em; }
+.team-explore-arrow { color:#d9bb67; font-size:20px; line-height:1; }
+.team-explore-name { font-size:19px; font-weight:750; letter-spacing:-.025em; }
+.team-explore-type { color:rgba(244,242,236,.58); font-size:11px; }
+.team-explore-current { margin-top:auto; color:#d9bb67; font-size:9px; font-weight:800; letter-spacing:.12em; }
+.team-explore-footer { display:flex; justify-content:space-between; gap:12px; margin-top:18px; padding-top:13px; border-top:1px solid rgba(255,255,255,.09); color:rgba(244,242,236,.4); font-size:9px; letter-spacing:.12em; }
+/* Team cards are a portrait-only lower navigation shelf. The workspace image
+   stays in the upper section, so the cards never overlap or compete with it. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .abhiyaan-environment {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    background: #08090b;
+    isolation: isolate;
+  }
+
+  .abhiyaan-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    inset: 0 0 auto;
+    width: 100%;
+    height: 41%;
+    aspect-ratio: auto;
+    transform: none;
+    object-fit: cover;
+    object-position: center 42%;
+  }
+
+  .abhiyaan-overlay {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    transform: none;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .abhiyaan-topbar {
+    z-index: 5;
+  }
+
+  .abhiyaan-environment .hotspot,
+  .abhiyaan-environment .bolt-popup-backdrop {
+    z-index: 6;
+  }
+
+  .team-explore-panel {
+    display: block;
+    position: fixed;
+    z-index: 30;
+    left: 12px;
+    right: 12px;
+    bottom: calc(56px + env(safe-area-inset-bottom));
+    top: auto;
+    transform: none;
+    width: auto;
+    max-height: 55dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 15px;
+    border-radius: 16px;
+  }
+
+  .team-explore-heading {
+    align-items: flex-start;
+    margin-bottom: 13px;
+    gap: 10px;
+  }
+
+  .team-explore-heading h2 { font-size: 23px; }
+  .team-explore-heading p { max-width: 230px; font-size: 11px; }
+  .team-explore-count { font-size: 9px; padding: 6px 8px; }
+  .team-explore-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .team-explore-card { min-height: 84px; padding: 10px; gap: 5px; }
+  .team-explore-name { font-size: 15px; }
+  .team-explore-type { font-size: 10px; }
+  .team-explore-current { font-size: 8px; }
+  .team-explore-footer { font-size: 8px; margin-top: 12px; padding-top: 9px; }
+}
+
+@media (max-width: 360px) and (orientation: portrait) {
+  .team-explore-panel { left: 8px; right: 8px; padding: 12px; }
+  .team-explore-heading h2 { font-size: 20px; }
+  .team-explore-heading p { font-size: 10px; }
+  .team-explore-card { min-height: 76px; padding: 8px; }
+  .team-explore-footer span:last-child { display: none; }
+}

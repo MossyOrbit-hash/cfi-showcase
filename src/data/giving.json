@@ -1,0 +1,61 @@
+{
+  "checkedAt": "2026-12-22T21:45:08.347Z",
+  "projects": [
+    {
+      "slug": "project-nexus-an-initiative-by-ibot-club",
+      "title": "Project Nexus - An initiative by iBot Club",
+      "raised": 697157.2,
+      "goal": 1000000,
+      "url": "https://joyofgiving.alumni.iitm.ac.in/projects/research-development/project-nexus-an-initiative-by-ibot-club"
+    },
+    {
+      "slug": "team-anveshak",
+      "title": "Team Anveshak",
+      "raised": 1329473.25,
+      "goal": 4251773,
+      "url": "https://joyofgiving.alumni.iitm.ac.in/projects/cfi-student-projects/team-anveshak"
+    },
+    {
+      "slug": "team-agnirath-2026",
+      "title": "Team Agnirath 2026",
+      "raised": 0,
+      "goal": 4000000,
+      "url": "https://joyofgiving.alumni.iitm.ac.in/projects/cfi-student-projects/team-agnirath-2026"
+    },
+    {
+      "slug": "team-avishkar-hyperloop-2026",
+      "title": "Team Avishkar Hyperloop 2026",
+      "raised": 6000,
+      "goal": 17000000,
+      "url": "https://joyofgiving.alumni.iitm.ac.in/projects/cfi-student-projects/team-avishkar-hyperloop-2026"
+    },
+    {
+      "slug": "team-raftar-2026",
+      "title": "Team Raftar - 2026",
+      "raised": 0,
+      "goal": 10500000,
+      "url": "https://joyofgiving.alumni.iitm.ac.in/projects/cfi-student-projects/team-raftar-2026"
+    },
+    {
+      "slug": "ai-club",
+      "title": "AI Club",
+      "raised": 100000,
+      "goal": 500000,
+      "url": "https://joyofgiving.alumni.iitm.ac.in/projects/cfi-student-projects/ai-club"
+    },
+    {
+      "slug": "centre-for-innovation-cfi-2026",
+      "title": "Centre for Innovation - CFI 2026",
+      "raised": 6384.5,
+      "goal": 10000000,
+      "url": "https://joyofgiving.alumni.iitm.ac.in/projects/cfi-student-projects/centre-for-innovation-cfi-2026"
+    },
+    {
+      "slug": "global-hyperloop-competition",
+      "title": "Global Hyperloop Competition",
+      "raised": 0,
+      "goal": 15000000,
+      "url": "https://joyofgiving.alumni.iitm.ac.in/projects/cfi-student-projects/global-hyperloop-competition"
+    }
+  ]
+}

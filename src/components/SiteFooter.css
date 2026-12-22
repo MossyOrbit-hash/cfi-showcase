@@ -1,0 +1,7 @@
+.cfi-footer { background: #181714; color: #f8f1e7; padding: 42px max(5vw,(100vw - 1480px)/2); display:grid; grid-template-columns: 1.5fr 1.3fr 1fr 1fr; gap: 28px; border-top: 1px solid #ffffff36; }
+.cfi-footer h2 { font-size:14px; margin:0 0 7px; }
+.cfi-footer strong { font: 400 26px Georgia, serif; }
+.cfi-footer p { font-size:14px; line-height:1.6; margin:8px 0 0; }
+.cfi-footer a { display:block; width:fit-content; color:#f5ddc4; text-underline-offset:4px; padding-block:11px; font-size:14px; overflow-wrap:anywhere; }
+@media(max-width:900px) { .cfi-footer { grid-template-columns: 1fr 1fr; } }
+@media(max-width:480px) { .cfi-footer { grid-template-columns: 1fr; gap: 20px; } }

@@ -1,0 +1,75 @@
+.floor-location-card {
+  --location-accent: #e65332;
+  position: fixed;
+  z-index: 80;
+  inset: auto 0 0;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(54px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  padding: 8px 24px calc(8px + env(safe-area-inset-bottom));
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--location-accent) 40%, transparent);
+  color: #f4f2ec;
+  background: rgba(5, 7, 12, .76);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 -8px 28px rgba(0,0,0,.14);
+  pointer-events: none;
+}
+
+.floor-location-eyebrow {
+  justify-self: start;
+  color: var(--location-accent);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.floor-location-eyebrow small { color: rgba(255,255,255,.4); font-size: inherit; font-weight: 550; letter-spacing: .06em; }
+
+.floor-location-name {
+  justify-self: center;
+  color: rgba(255,255,255,.96);
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: .015em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.floor-location-subtitle {
+  justify-self: end;
+  max-width: min(38vw, 520px);
+  overflow: hidden;
+  color: rgba(255,255,255,.64);
+  font-size: 11px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .floor-location-card {
+    min-height: calc(48px + env(safe-area-inset-bottom));
+    padding: 7px 12px calc(7px + env(safe-area-inset-bottom));
+  }
+  .floor-location-eyebrow { font-size: 7px; letter-spacing: .08em; }
+  .floor-location-eyebrow small { display: none; }
+  .floor-location-name { font-size: 11px; }
+  .floor-location-subtitle { max-width: 32vw; font-size: 9px; }
+}
+
+@media (max-width: 370px) {
+  .floor-location-card { padding-inline: 8px; }
+  .floor-location-eyebrow { font-size: 6px; letter-spacing: .03em; }
+  .floor-location-subtitle { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floor-location-card { scroll-behavior: auto; }
+}

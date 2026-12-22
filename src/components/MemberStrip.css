@@ -1,0 +1,110 @@
+.member-strip-hint {
+  margin: 20px 0 8px;
+  color: #68635b;
+  font-size: 12px;
+}
+.member-strip-hint span {
+  padding-left: 4px;
+}
+.member-strip-scroll {
+  overflow-x: auto;
+  margin: 22px -2px 0;
+  padding: 0 2px 10px;
+  overscroll-behavior-inline: contain;
+  scrollbar-color: #a39b8d #ece7de;
+  scrollbar-width: thin;
+  scroll-snap-type: x mandatory;
+}
+.member-strip-hint + .member-strip-scroll {
+  margin-top: 0;
+}
+.member-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(190px, 23vw, 250px);
+  gap: 14px;
+  width: max-content;
+  margin: 0;
+  padding: 0 0 2px;
+  list-style: none;
+}
+.member-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #e3ddd2;
+  background: #fff;
+  scroll-snap-align: start;
+}
+.member-card > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 4.5;
+  border-radius: 2px;
+  object-fit: cover;
+  background: #e6e4df;
+}
+.member-card-copy {
+  display: block;
+  padding: 0 3px 4px;
+}
+.member-card strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.member-card small {
+  display: block;
+  margin-top: 5px;
+  color: #5a564f;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.profile-leadership-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+}
+.profile-leadership-row .member-strip-wrap {
+  min-width: 0;
+}
+.profile-leadership-row .member-strip-hint {
+  display: none;
+}
+.profile-leadership-row .member-strip-scroll {
+  margin-top: 0;
+}
+.profile-leadership-row .directory-links {
+  justify-content: center;
+  align-items: center;
+}
+.profile-leadership-row .directory-link {
+  min-width: 130px;
+  min-height: 50px;
+  justify-content: center;
+  padding: 10px 20px;
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  .member-strip-scroll {
+    margin-top: 16px;
+  }
+  .member-strip {
+    grid-auto-columns: min(72vw, 245px);
+    gap: 10px;
+  }
+  .member-card > img {
+    aspect-ratio: 4 / 4.25;
+  }
+  .profile-leadership-row .directory-links {
+    flex-direction: row;
+  }
+  .profile-leadership-row .directory-link {
+    flex: 0 1 150px;
+  }
+}

@@ -1,0 +1,56 @@
+.club-environment {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: min(590px, 100dvh);
+  overflow: hidden;
+  color: #f3f1eb;
+  background: #08090b;
+}
+
+.club-background,
+.club-background-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+.club-background { z-index: -2; object-fit: cover; object-position: center; }
+.club-background-shade { z-index: -1; background: linear-gradient(100deg, rgba(5,6,9,.46), rgba(5,6,9,.2) 48%, rgba(5,6,9,.58)); pointer-events: none; }
+
+.club-glossary.ab-glossary {
+  inset: 82px 0 0;
+  z-index: 20;
+  background: rgba(4, 6, 12, .58);
+  backdrop-filter: blur(3px);
+}
+
+.club-glossary .ab-team-sidebar > h2 { color: var(--team-accent); }
+.club-glossary .ab-glossary-close { flex: 0 0 auto; justify-content: space-between; margin-top: 12px; padding: 12px 6px 0; border-top: 1px solid #343541; color: rgba(242,240,233,.68); cursor: pointer; }
+.club-glossary .ab-glossary-close:hover { color: #fff; }
+.club-glossary .ab-glossary-close span { color: var(--team-accent); border-color: color-mix(in srgb, var(--team-accent) 55%, transparent); }
+.club-custom-section-image { display:block; width:100%; max-height:360px; margin-top:16px; border:1px solid rgba(255,255,255,.12); border-radius:8px; object-fit:cover; }
+.club-related-links { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:8px; }
+.club-related-links a { display:flex; min-height:46px; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px; border:1px solid rgba(255,255,255,.1); border-radius:6px; color:rgba(255,255,255,.82); font-size:11px; text-decoration:none; }
+.club-related-links a:hover { border-color:var(--team-accent); color:#fff; }
+.club-related-links a span:last-child { color:var(--team-accent); }
+.club-founded { color: var(--team-accent); font-size: 10px !important; font-weight: 750; letter-spacing: .12em; }
+.club-contact-details { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.club-contact-details > span,
+.club-contact-details > a { display: flex; flex-direction: column; gap: 5px; color: inherit; text-decoration: none; }
+.club-contact-details > a:hover strong { color: var(--team-accent); }
+.club-contact-details small { color: rgba(242,240,233,.46); font-size: 9px; letter-spacing: .12em; }
+.club-contact-details strong { font-size: 12px; font-weight: 550; overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+}
+
+@media (max-width: 600px) {
+  .club-glossary.ab-glossary { inset-block-start: 76px; }
+  .club-glossary .ab-team-sidebar { max-height: 188px; }
+}
+
+@media (max-width: 380px) {
+  .club-brand span:last-child { max-width: 130px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-topbar-toggle { transition: none; }
+}

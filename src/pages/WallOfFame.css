@@ -1,0 +1,37 @@
+.honours .wof-cover { overflow: hidden; }
+.honours .wof-cover > img { opacity: 0; object-position: center 58%; transition: opacity .8s ease; }
+.honours .wof-cover > img.is-active { opacity: 1; }
+.wof-cover-copy { position: relative; z-index: 1; max-width: 760px; }
+.wof-feature-title { margin-top: 16px; font: 400 clamp(25px, 2.5vw, 40px)/1.12 Georgia, "Times New Roman", serif !important; letter-spacing: -.03em; color: #fffaf1; }
+.wof-cover-copy > p:not(.wof-feature-title) { margin-top: 12px; }
+.wof-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 18px; }
+.wof-buttons { display: flex; align-items: center; gap: 8px; }
+.honours .wof-buttons button { min-width: 38px; min-height: 38px; height: 38px; padding: 0 10px; border: 1px solid #ffffff80; border-radius: 999px; color: #fffaf1; line-height: 1; }
+.honours .wof-buttons button:hover { background: #ffffff24; }
+.honours .wof-buttons .wof-play { border-radius: 2px; font-size: 12px; padding-inline: 12px; }
+.honours .wof-dots { display: flex; align-items: center; gap: 0; }
+.honours .wof-dots button { position: relative; width: 26px; min-height: 44px; height: 44px; border: none; padding: 0; }
+.honours .wof-dots button::after { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; transform: translate(-50%, -50%); border: 1px solid #ffffffb0; border-radius: 50%; }
+.honours .wof-dots button[aria-current="true"]::after { background: #ffceaa; border-color: #ffceaa; }
+.honours .wof-cover :focus-visible { outline: 2px solid #ffceaa; outline-offset: 3px; }
+.honours .archive { padding-top: 25px; }
+.honours .archive-heading { margin-bottom: 14px; }
+.honours select { padding: 0 4px; }
+.honour-year { display: grid; grid-template-columns: 24% 1fr; border-top: 1px solid #9a9389; }
+.honour-year h2 { padding: 28px 15px 20px 0; color: #863822; font-size: clamp(36px, 4vw, 68px); }
+.honour-year article { display: grid; grid-template-columns: 32% 1fr; gap: 20px; padding: 22px 0; align-items: baseline; }
+.honour-year article + article { border-top: var(--rule); }
+.honour-year h3 a { font: inherit; color: inherit; }
+.honour-year .honour-source { color: #726252; font-weight: 500; font-size: 13px; }
+@media(max-width: 760px) {
+  .honour-year, .honour-year article { display: block; }
+  .honour-year h2 { padding: 22px 0 0; }
+  .honour-year article { padding-block: 12px 22px; }
+  .honour-year article > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .honour-year .honour-source { white-space: nowrap; }
+  .honours .archive-heading { gap: 4px 18px; }
+  .honours .wof-controls { gap: 8px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .honours .wof-cover > img { transition: none; }
+}

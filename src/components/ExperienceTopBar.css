@@ -1,0 +1,64 @@
+.experience-topbar {
+  position: absolute;
+  z-index: 30;
+  inset: 56px 0 auto;
+  min-height: 72px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  padding: 10px clamp(16px, 2.4vw, 36px);
+  border-bottom: 1px solid color-mix(in srgb, var(--experience-accent) 42%, transparent);
+  background: rgba(5, 7, 12, .88);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #f4f2eb;
+  pointer-events: auto;
+}
+
+.experience-topbar-brand {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 11px;
+  color: #f4f2eb;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .045em;
+}
+
+.experience-topbar-mark { color: #e32136; font-size: 32px; font-weight: 850; letter-spacing: -.09em; }
+.experience-topbar-brand-copy small { display: block; margin-top: 4px; color: rgba(244,242,235,.48); font-size: 9px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
+
+.experience-topbar-hint { display: flex; align-items: center; justify-content: center; gap: 10px; color: rgba(244,242,235,.82); font-size: 11px; font-weight: 800; letter-spacing: .12em; white-space: nowrap; }
+.experience-topbar-hint > span { flex: 0 0 32px; width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.32); border-radius: 6px; color: var(--experience-accent); font-size: 14px; font-weight: 900; }
+.experience-topbar-toggle { min-height: 40px; display: inline-flex; align-items: center; justify-self: end; gap: 12px; padding: 0 14px; border: 1px solid color-mix(in srgb, var(--experience-accent) 54%, transparent); border-radius: 5px; background: color-mix(in srgb, var(--experience-accent) 13%, rgba(7,8,12,.92)); color: #f5f2eb; font: inherit; font-size: 10px; font-weight: 700; letter-spacing: .08em; white-space: nowrap; cursor: pointer; }
+.experience-topbar-toggle span { color: var(--experience-accent); font-size: 15px; }
+.experience-topbar-toggle:hover, .experience-topbar-toggle:focus-visible { background: color-mix(in srgb, var(--experience-accent) 25%, rgba(7,8,12,.92)); outline: 2px solid var(--experience-accent); outline-offset: 2px; }
+.experience-topbar-brand:focus-visible { outline: 2px solid var(--experience-accent); outline-offset: 4px; }
+
+@media (max-width: 760px) {
+  .experience-topbar { inset-block-start: 52px; min-height: 64px; grid-template-columns: minmax(90px, 1fr) minmax(0, 1.15fr) auto; gap: 8px; padding: 7px 12px; }
+  .experience-topbar-brand { gap: 7px; font-size: 9px; }
+  .experience-topbar-mark { font-size: 27px; }
+  .experience-topbar-brand-copy small { display: none; }
+  .experience-topbar-hint { justify-content: flex-start; gap: 6px; font-size: 9px; font-weight: 800; letter-spacing: .03em; }
+  .experience-topbar-hint > span { flex-basis: 26px; width: 26px; height: 26px; font-size: 12px; }
+  .experience-topbar-hint small { overflow: hidden; text-overflow: ellipsis; }
+  .experience-topbar-toggle { min-height: 34px; gap: 6px; padding: 0 8px; font-size: 8px; letter-spacing: .035em; }
+  .experience-topbar-toggle span { font-size: 12px; }
+}
+
+@media (max-width: 380px) {
+  .experience-topbar { grid-template-columns: minmax(72px, .8fr) minmax(0, 1.1fr) auto; gap: 5px; padding-inline: 8px; }
+  .experience-topbar-brand-copy { max-width: 75px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .experience-topbar-hint { font-size: 6px; }
+  .experience-topbar-hint > span { flex-basis: 20px; width: 20px; height: 20px; }
+  .experience-topbar-toggle { min-height: 30px; padding-inline: 6px; font-size: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-topbar-toggle { transition: none; }
+}

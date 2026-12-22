@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'Inter', sans-serif;
+  color: #f5f5f5;
+  background: #070707;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  background: #070707;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .editorial, .giving, .ab-glossary-body, .floor-members { animation: cfi-arrive .3s ease-out; }
+  @keyframes cfi-arrive { from { opacity: .65; } to { opacity: 1; } }
+}

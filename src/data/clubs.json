@@ -370,10 +370,30 @@
       "Compete internationally across embedded, hardware and software security as exploitIITM."
     ],
     "achievements": [
-      "Placed 3rd overall at the 2026 MITRE eCTF, becoming the first non-US team to reach its podium and the top team from APAC.",
-      "Ranked 44th internationally and 1st in India at Google CTF 2025.",
-      "Placed 4th internationally at Junior.Crypt 2025.",
-      "Ranked 51st internationally and 1st in India at Google CTF 2023."
+      {
+        "title": "Third overall at MITRE eCTF",
+        "description": "Placed third overall at the 2026 MITRE eCTF, becoming the first non-US team to reach its podium and the top team from APAC.",
+        "year": 2026,
+        "worldStage": true
+      },
+      {
+        "title": "Top 50 at Google CTF",
+        "description": "Ranked 44th internationally and first in India at Google CTF 2025.",
+        "year": 2025,
+        "worldStage": true
+      },
+      {
+        "title": "Fourth at Junior.Crypt",
+        "description": "Placed fourth internationally at Junior.Crypt 2025.",
+        "year": 2025,
+        "worldStage": true
+      },
+      {
+        "title": "Top 60 at Google CTF",
+        "description": "Ranked 51st internationally and first in India at Google CTF 2023.",
+        "year": 2023,
+        "worldStage": true
+      }
     ],
     "competitions": [
       "2025 · MITRE eCTF — 7th internationally.",

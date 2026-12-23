@@ -16,7 +16,7 @@ function ClubGlossary({ club, clubs, onClose }) {
   const tabs = [...coreTabs, ...(club.related?.length ? ["Related spaces"] : []), ...(club.customSections?.length ? ["More"] : [])];
 
   const renderList = (items = [], emptyMessage = "Details will be added here.") => items.length ? (
-    <ul>{items.map((item, index) => <li key={`${index}-${item}`}>{item}</li>)}</ul>
+    <ul>{items.map((item, index) => <li key={`${index}-${typeof item === "string" ? item : item.title}`}>{typeof item === "string" ? item : item.description}</li>)}</ul>
   ) : <p>{emptyMessage}</p>;
 
   const renderCard = (heading, content, className = "") => (

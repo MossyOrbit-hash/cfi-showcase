@@ -7,8 +7,6 @@ import FeatureShow from "../components/FeatureShow";
 import { partnershipEmail } from "../components/SiteFooter";
 import "./Landing.css";
 
-const highlights = ["agnirath-2026", "avishkar-ghc-2026", "chetak-spaceport-2023"];
-
 function ChapterLink({ question, to, action }) {
   return <div className="home-chapter"><p>{question}</p><Link className="cfi-button" to={to}>{action} →</Link></div>;
 }
@@ -16,6 +14,7 @@ function ChapterLink({ question, to, action }) {
 export default function Landing() {
   const { clubs } = useOutletContext();
   const achievements = buildAchievementList(clubs);
+  const latestAchievements = achievements.filter(item => item.worldStage).slice(0, 3);
   const floorStops = [rooms[0], ...rooms.filter(room => room.floor)];
 
   return <main className="cfi-home">
@@ -35,13 +34,12 @@ export default function Landing() {
     <section className="home-section home-results">
       <h2>On the world stage</h2>
       <div className="home-milestones">
-        {highlights.map(id => {
-          const item = achievements.find(result => result.id === id);
-          return <Link key={id} to={item.path}>
+        {latestAchievements.map(item => (
+          <Link key={item.id} to={item.path}>
             <small>{item.team} · {item.year}</small><strong>{item.title}</strong><p>{item.description}</p>
             <span className="cfi-text-link">Meet the team →</span>
-          </Link>;
-        })}
+          </Link>
+        ))}
       </div>
       <ChapterLink question="What else have IIT Madras teams achieved?" to="/wall-of-fame" action="Visit the Wall of Fame" />
     </section>

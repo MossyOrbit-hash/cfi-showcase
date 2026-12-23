@@ -1,0 +1,33 @@
+.media-page .story-row:target { border-color: var(--ink); }
+.media-page .story-row:target h3 { color: var(--ink); }
+.film-shelf { scroll-margin-top: 68px; border-bottom: var(--rule); }
+.film-shelf .archive-heading button, .player-heading button {
+  width: 44px; height: 44px; border: 1px solid; border-radius: 50%; font-size: 22px; margin-left: 8px;
+}
+.film-strip {
+  display: grid; grid-auto-flow: column; grid-auto-columns: clamp(265px,32%,570px);
+  gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 24px;
+  scrollbar-color: #9e402b #ded8cc; scrollbar-width: thin;
+}
+.film-strip button { scroll-snap-align: start; text-align: left; align-self: start; }
+.film-still { display: block; position: relative; overflow: hidden; background: #201e1a; }
+.film-still img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.film-still span, .film-still time { position: absolute; background: #141310da; color: white; bottom: 12px; }
+.film-still span { left: 12px; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; }
+.film-still time { right: 12px; padding: 4px 8px; }
+.film-strip small { display: block; margin: 18px 0 8px; color: var(--ink); }
+.film-strip strong { font: 400 clamp(24px,2.1vw,39px)/1.12 Georgia,serif; letter-spacing: -.035em; }
+.film-strip button:hover .film-still span { background: #a13b25; }
+body:has(.film-player[open]) { overflow: hidden; }
+.film-player { background: #181715; color: #fffaf1; border: none; padding: 0; width: min(94vw,1100px); max-height: 95dvh; --ink: #ffcfac; }
+.film-player::backdrop { background: #080704e0; }
+.player-heading { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; }
+.film-player video { display: block; width: 100%; max-height: 64dvh; background: black; aspect-ratio: 16/9; }
+.film-player p, .film-player .story-links { padding: 12px 20px; }
+@media(prefers-reduced-motion:no-preference) {
+  .film-strip { scroll-behavior: smooth; }
+  .film-player[open] { animation: expand-film .26s ease-out; }
+  @keyframes expand-film { from { opacity: .4; transform: scale(.85); } }
+}
+@media(max-width:650px) { .film-strip { grid-auto-columns: 84%; } }
+.report-photo { display:block; margin:20px 0; width:min(100%,800px); height:auto; }

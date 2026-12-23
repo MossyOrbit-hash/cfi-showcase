@@ -1,0 +1,108 @@
+.cfi-tour-backdrop {
+  position: fixed;
+  z-index: 12000;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: clamp(18px, 3vw, 38px);
+  background: rgba(4, 6, 9, .2);
+  pointer-events: auto;
+}
+
+.cfi-tour-card {
+  position: relative;
+  width: min(430px, 100%);
+  padding: 28px 30px 24px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-top: 2px solid #e65332;
+  border-radius: 12px;
+  color: #f4f2ec;
+  background: rgba(8, 10, 13, .94);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 20px 70px rgba(0,0,0,.45), inset 0 1px rgba(255,255,255,.05);
+  animation: cfi-tour-enter 240ms ease-out;
+}
+
+@keyframes cfi-tour-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+.cfi-tour-skip {
+  position: absolute;
+  top: 15px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 0 5px 8px;
+  border: 0;
+  background: transparent;
+  color: rgba(244,242,236,.58);
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+.cfi-tour-skip:hover, .cfi-tour-skip:focus-visible { color: #fff; outline: 2px solid rgba(255,255,255,.5); outline-offset: 3px; }
+.cfi-tour-skip span { color: rgba(244,242,236,.7); font-size: 16px; }
+
+.cfi-tour-eyebrow { margin: 0 100px 10px 0; color: #ef786c; font-size: 8px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+.cfi-tour-card h2 { margin: 0; color: #f7f5ef; font-size: clamp(24px, 3vw, 34px); font-weight: 600; line-height: 1.08; letter-spacing: -.045em; }
+.cfi-tour-description { max-width: 370px; margin: 13px 0 0; color: rgba(244,242,236,.67); font-size: 12px; line-height: 1.65; }
+
+.cfi-tour-progress { display: flex; align-items: center; gap: 5px; margin-top: 23px; }
+.cfi-tour-progress > span { width: 20px; height: 2px; background: rgba(255,255,255,.2); }
+.cfi-tour-progress > span.is-active { width: 34px; background: #e65332; }
+.cfi-tour-progress > span.is-complete { background: rgba(230,83,50,.6); }
+.cfi-tour-progress small { margin-left: auto; color: rgba(244,242,236,.43); font-size: 8px; letter-spacing: .12em; }
+
+.cfi-tour-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 22px; }
+.cfi-tour-primary, .cfi-tour-back { min-height: 40px; padding: 0 15px; border-radius: 5px; font: inherit; font-size: 10px; font-weight: 700; cursor: pointer; }
+.cfi-tour-primary { display: inline-flex; align-items: center; gap: 16px; border: 1px solid rgba(230,83,50,.7); background: #e65332; color: #fff; }
+.cfi-tour-primary:hover, .cfi-tour-primary:focus-visible { background: #f06a4b; outline: 2px solid rgba(255,255,255,.7); outline-offset: 2px; }
+.cfi-tour-back { border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.035); color: rgba(244,242,236,.72); }
+.cfi-tour-back:disabled { opacity: .35; cursor: default; }
+.cfi-tour-back:not(:disabled):hover, .cfi-tour-back:focus-visible { border-color: rgba(255,255,255,.4); color: #fff; outline: none; }
+
+.home-tour-replay {
+  position: fixed;
+  z-index: 70;
+  top: max(18px, env(safe-area-inset-top));
+  left: max(18px, env(safe-area-inset-left));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 999px;
+  background: rgba(7,8,10,.42);
+  color: rgba(255,255,255,.75);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font: inherit;
+  font-size: 9px;
+  letter-spacing: .04em;
+  cursor: pointer;
+}
+.home-tour-replay:hover, .home-tour-replay:focus-visible { border-color: rgba(255,255,255,.55); background: rgba(7,8,10,.75); color: #fff; outline: none; }
+.home-tour-replay span { font-size: 15px; }
+
+.tour-highlight { filter: drop-shadow(0 0 12px rgba(255,236,154,.95)) drop-shadow(0 0 25px rgba(230,83,50,.65)); animation: tour-pulse 1.35s ease-in-out infinite; }
+.hotspot.tour-highlight { outline: 2px solid rgba(255,236,154,.95); outline-offset: 5px; border-radius: 8px; }
+.media-hotspot.tour-highlight { outline: 2px solid rgba(255,236,154,.95); outline-offset: 5px; border-radius: 12px; }
+.portrait-destination-card.tour-highlight { border-color: rgba(255,236,154,.95); box-shadow: 0 0 0 3px rgba(255,236,154,.22), 0 0 30px rgba(230,83,50,.4); }
+@keyframes tour-pulse { 50% { filter: drop-shadow(0 0 5px rgba(255,236,154,.55)); } }
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .cfi-tour-backdrop { align-items: flex-end; justify-content: center; padding: 12px 12px max(12px, env(safe-area-inset-bottom)); }
+  .cfi-tour-card { width: 100%; padding: 24px 20px 18px; border-radius: 14px; }
+  .cfi-tour-eyebrow { font-size: 7px; }
+  .cfi-tour-card h2 { font-size: 25px; }
+  .cfi-tour-description { font-size: 11px; }
+  .cfi-tour-actions { margin-top: 17px; }
+  .home-tour-replay { top: max(10px, env(safe-area-inset-top)); left: 12px; min-height: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cfi-tour-card, .tour-highlight { animation: none; }
+}

@@ -1,0 +1,49 @@
+.headlines-ticker {
+  position: fixed;
+  z-index: 1190;
+  inset: 56px 0 auto;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  background: rgba(9,10,12,.9);
+  color: rgba(245,243,238,.74);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-family: inherit;
+}
+.headlines-ticker-label {
+  z-index: 1;
+  align-self: stretch;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 0 13px;
+  border-right: 1px solid rgba(255,255,255,.1);
+  background: rgba(9,10,12,.98);
+  color: #e65332;
+  font-size: 8px;
+  font-weight: 850;
+  letter-spacing: .14em;
+  white-space: nowrap;
+}
+.headlines-ticker-window { flex: 1; min-width: 0; overflow: hidden; }
+.headlines-ticker-track { display: flex; width: max-content; animation: headlines-scroll 72s linear infinite; }
+.headlines-ticker:hover .headlines-ticker-track { animation-play-state: paused; }
+.headlines-ticker-group { display: flex; align-items: center; flex: 0 0 auto; }
+.headlines-ticker a { display: inline-flex; align-items: center; gap: 9px; padding: 0 22px; color: inherit; font-size: 9px; text-decoration: none; white-space: nowrap; }
+.headlines-ticker a:hover { color: #fff; }
+.headlines-ticker-dot { width: 4px; height: 4px; border-radius: 50%; background: #e65332; box-shadow: 0 0 8px rgba(230,83,50,.6); }
+.headlines-ticker-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+@keyframes headlines-scroll { to { transform: translateX(-50%); } }
+@media (max-width: 1100px) { .headlines-ticker { inset-block-start: 52px; } }
+@media (max-width: 600px) {
+  .headlines-ticker { height: 24px; }
+  .headlines-ticker-label { padding-inline: 9px; font-size: 7px; }
+  .headlines-ticker a { gap: 7px; padding-inline: 16px; font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .headlines-ticker-track { animation: none; }
+  .headlines-ticker-group:nth-child(2) { display: none; }
+}

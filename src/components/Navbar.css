@@ -1,0 +1,41 @@
+.cfi-header { position:fixed; inset:0 0 auto; z-index:1200; height:68px; display:flex; align-items:center; gap:clamp(15px,2vw,32px); padding-inline:4vw; background:#151514; color:#fffaf2; font-size:14px; }
+.cfi-header a { color:inherit; text-decoration:none; }
+.cfi-sign, .cfi-main-links, .cfi-actions { display:flex; align-items:center; gap:clamp(12px,1.65vw,26px); }
+.cfi-sign { margin-right:auto; white-space:nowrap; font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; }
+.cfi-sign span { border-left:1px solid #fff6; padding-left:14px; }
+.cfi-main-links a { display:flex; align-items:center; min-height:44px; white-space:nowrap; }
+.cfi-header a:is(:hover,.active) { text-decoration:underline; text-underline-offset:5px; }
+.cfi-header .giving-link { border:1px solid #fff8; padding:12px; white-space:nowrap; border-radius:2px; }
+.cfi-header .giving-link:is(:hover,.active) { background:#f9f5eb; color:#171715; }
+.cfi-menu summary { display:flex; align-items:center; min-height:44px; gap:5px; list-style:none; white-space:nowrap; cursor:pointer; }
+.cfi-menu summary::-webkit-details-marker { display:none; }
+.cfi-menu[open] summary { color:#ffcb9c; }
+.cfi-menu-items { position:absolute; right:4vw; top:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:min(580px,92vw); background:#211f1a; padding:10px 18px; border:1px solid #ffffff36; max-height:calc(100dvh - 80px); overflow:auto; box-shadow:0 12px 30px #0006; }
+.cfi-menu-items a { display:block; min-height:44px; padding:10px 8px; border-bottom:1px solid #ffffff24; }
+.cfi-menu-items small { display:block; color:#d4c8b8; margin-top:4px; font-size:11px; }
+.cfi-more { display:none; }
+.cfi-header :focus-visible { outline:2px solid #ffcb9c; outline-offset:3px; }
+@media(max-width:1040px) {
+  .cfi-header { height:60px; }
+  .cfi-main-links { display:none; }
+  .cfi-more { display:block; }
+}
+@media(max-width:600px) {
+  .cfi-header { gap:8px; padding-inline:10px; font-size:12px; }
+  .cfi-sign span { display:none; }
+  .cfi-sign img { width:36px; }
+  .cfi-actions { gap:10px; }
+  .cfi-header .giving-link { padding:9px 7px; }
+  .cfi-menu-items { right:10px; }
+}
+@media(max-width:365px) {
+  .cfi-header { font-size:11px; padding-inline:7px; }
+  .cfi-actions { gap:7px; }
+  .cfi-sign img { width:28px; }
+  .cfi-header .giving-link { padding-inline:5px; }
+}
+.short-team-label { display:none; }
+@media(max-width:600px) {
+  .full-team-label { display:none; }
+  .short-team-label { display:inline; }
+}

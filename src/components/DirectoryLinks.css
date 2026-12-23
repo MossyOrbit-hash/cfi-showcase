@@ -1,0 +1,27 @@
+.directory-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.directory-link {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 13px;
+  border: 1px solid currentColor;
+  color: inherit;
+  font-size: 12px;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.directory-link:hover,
+.directory-link:focus-visible {
+  background: var(--ink, #171717);
+  color: #fffdf8;
+}
+.directory-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

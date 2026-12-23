@@ -1,0 +1,357 @@
+
+.abhiyaan-environment {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #080808;
+}
+
+.abhiyaan-background {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: max(100vw, 177.7dvh);
+  height: max(100dvh, 56.25vw);
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+}
+
+.abhiyaan-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100vw, 177.7dvh);
+  height: max(100dvh, 56.25vw);
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+  color: white;
+  pointer-events: none;
+}
+
+.abhiyaan-brand {
+  position: absolute;
+  top: 3%;
+  left: 4%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.abhiyaan-logo {
+  color: #e31b23;
+  font-size: 30px;
+}
+
+.abhiyaan-brand small {
+  display: block;
+  margin-top: 4px;
+  color: rgba(255,255,255,0.6);
+  font-size: 10px;
+}
+
+.abhiyaan-home {
+  position: absolute;
+  top: 3%;
+  right: 3%;
+  padding: 12px 20px;
+  color: white;
+  background: rgba(10,10,10,0.8);
+  border: 1px solid rgba(227,27,35,0.7);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.abhiyaan-home:hover {
+  background: rgba(227,27,35,0.2);
+}
+
+
+/* Clickable marker positioned over the buggy */
+
+.bolt-hotspot-label {
+  padding: 4px 9px;
+  background: rgba(8, 8, 8, 0.9);
+  border: 1px solid rgba(227, 27, 35, 0.8);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+}
+
+.bolt-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  transition: transform 200ms ease, filter 200ms ease;
+  cursor: pointer;
+}
+
+.bolt-hotspot:hover {
+  transform: translate(-50%, -50%) scale(1.05);
+
+  filter:
+    drop-shadow(0 0 12px rgba(227, 27, 35, 0.45))
+    brightness(1.08);
+}
+
+/* Floating BOLT information panel */
+.bolt-popup {
+  position: absolute;
+  top: 11%;
+  right: 2%;
+  z-index: 30;
+
+  width: min(360px, 34%);
+  max-height: 78%;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 24px;
+
+  color: white;
+  background: rgba(10, 10, 12, 0.94);
+  border: 1px solid rgba(227, 27, 35, 0.8);
+  box-shadow: 0 0 28px rgba(227, 27, 35, 0.15);
+  backdrop-filter: blur(18px);
+
+  animation: bolt-popup-enter 250ms ease-out;
+  pointer-events: auto;
+}
+
+.bolt-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.bolt-eyebrow {
+  padding-right: 24px;
+  color: #aaa;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+.bolt-popup h2 {
+  margin: 10px 0 16px;
+  font-size: clamp(28px, 3vw, 42px);
+  letter-spacing: -0.04em;
+}
+
+.bolt-popup h2 span {
+  color: #e31b23;
+}
+
+.bolt-video-container {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.bolt-video-container video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bolt-description {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.bolt-features {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.bolt-features span {
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #ddd;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+@keyframes bolt-popup-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 700px) {
+  .bolt-popup {
+    top: 12%;
+    right: 3%;
+    width: 70%;
+    max-height: 75%;
+    padding: 16px;
+  }
+
+  .abhiyaan-environment .abhiyaan-bolt-hotspot { left: 63.5%; top: 31%; width: 33%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bolt-pulse,
+  .bolt-popup {
+    animation: none;
+  }
+}
+
+/* Make hotspots interactive inside the Abhiyaan overlay */
+.abhiyaan-environment .hotspot {
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 200ms ease, filter 200ms ease;
+}
+.abhiyaan-environment .abhiyaan-bolt-hotspot {
+  left: 13.5%;
+  top: 64%;
+  width: 34%;
+}
+
+/* BOLT hover zoom and glow */
+.abhiyaan-environment .hotspot:hover {
+  transform: translate(-50%, -50%) scale(1.05);
+  filter:
+    drop-shadow(0 0 12px rgba(227, 27, 35, 0.45))
+    brightness(1.08);
+}
+
+@media (max-width: 700px) {
+  .abhiyaan-environment .abhiyaan-bolt-hotspot {
+    left: 63.5%;
+    top: 31%;
+    width: 33%;
+  }
+}
+.ab-glossary {
+  pointer-events: auto;
+}
+.bolt-popup-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 8% 2% 2%;
+  background: rgba(0, 0, 0, 0.35);
+  pointer-events: auto;
+}
+
+.bolt-popup {
+  position: relative;
+  width: min(360px, 100%);
+  max-height: 85%;
+  overflow-y: auto;
+}
+.abhiyaan-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px 2.2%;
+  border-bottom: 1px solid rgba(222, 190, 91, 0.5);
+  background: rgba(5, 7, 13, 0.82);
+  color: #f2f0e9;
+  backdrop-filter: blur(8px);
+  pointer-events: auto;
+}
+
+.abhiyaan-topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.abhiyaan-topbar-brand small {
+  display: block;
+  margin-top: 4px;
+  color: #aaaab2;
+  font-size: 10px;
+}
+
+.abhiyaan-topbar-center {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.abhiyaan-topbar-center small {
+  color: #aaaab2;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.abhiyaan-topbar-toggle {
+  padding: 9px 13px;
+  border: 1px solid rgba(243, 213, 30, 0.65);
+  border-radius: 5px;
+  background: rgba(243, 213, 30, 0.1);
+  color: #f3d51e;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.abhiyaan-topbar-toggle:hover {
+  background: rgba(243, 213, 30, 0.2);
+}
+
+@media (max-width: 700px) {
+  .abhiyaan-topbar {
+    gap: 10px;
+    padding-inline: 12px;
+  }
+
+  .abhiyaan-topbar-center small {
+    display: none;
+  }
+
+  .abhiyaan-topbar-brand {
+    font-size: 10px;
+  }
+}
+.abhiyaan-topbar-center .abhiyaan-key {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(220, 220, 230, 0.65);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  box-sizing: border-box;
+}

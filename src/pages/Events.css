@@ -1,0 +1,20 @@
+.events-view .events-calendar {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 20px;
+  padding-bottom: 3vw;
+  align-items: start;
+}
+.events-calendar p { max-width: 52ch; }
+.events-view .archive > h2 { padding: 3vw 0 2vw; border-top: 1px solid #969084; }
+.events-view .story-date time { display: block; font-weight: 500; font-family: inherit; font-size: 17px; line-height: 1.5; letter-spacing: 0; padding-right: 16px; }
+@media(max-width: 760px) {
+  .events-view .events-calendar { grid-template-columns: 1fr; gap: 12px; padding-bottom: 28px; }
+  .events-view .archive > h2 { padding: 28px 0 20px; }
+}
+#programmes { scroll-margin-top: 75px; }
+.programme-row .story-date { padding-top: 2px; }
+.programme-row .story-date small { margin-top: 0; }
+@media(max-width: 760px) {
+  .programme-row .story-date { padding-top: 0; }
+}

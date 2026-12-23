@@ -17,7 +17,6 @@ const pages = [
 export default function Navbar({ clubs }) {
   const { pathname, search } = useLocation();
   const header = useRef(null);
-  const stop = pathname === "/tour" && teams.find(team => team.title === new URLSearchParams(search).get("room"));
   function close() {
     header.current?.querySelectorAll("details[open]").forEach(menu => { menu.open = false; });
   }
@@ -54,7 +53,7 @@ export default function Navbar({ clubs }) {
     </details>;
   }
 
-  return <header ref={header} className={`cfi-header${pathname === "/tour" ? " over-scene" : ""}`} onKeyDown={event => {
+  return <header ref={header} className="cfi-header" onKeyDown={event => {
     if (event.key !== "Escape") return;
     const menu = event.target.closest("details[open]") || header.current.querySelector("details[open]");
     close();
@@ -75,7 +74,7 @@ export default function Navbar({ clubs }) {
       }}><summary>More <span aria-hidden="true">⌄</span></summary>
         <div className="cfi-menu-items">{pageLinks}<Link to="/#contact" onClick={close}>Contact</Link></div>
       </details>
-      <NavLink className="giving-link" to={supportPath(stop?.path || pathname)} onClick={close}>Support projects</NavLink>
+      <NavLink className="giving-link" to={supportPath(pathname)} onClick={close}>Support projects</NavLink>
     </div>
   </header>;
 }

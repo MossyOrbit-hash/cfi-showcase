@@ -25,7 +25,7 @@ export default function Landing() {
       <p>Founded in 2008, CFI brings students from different disciplines together around shared equipment and ambitious projects. A club can introduce a skill in one semester and help a competition team put it to work the next.</p>
       <p>Some projects go on to become companies. The CFI community includes the founders of GalaxEye and Tvasta, which took student work into satellite imaging and construction technology.</p>
       <div className="home-floors">
-        {floorStops.map((room, index) => <Link key={room.title} to={tourPath(room.floor)}>
+        {floorStops.map((room, index) => <Link key={room.title} to={tourPath(room.floor || "Ground floor")}>
           <img src={index === 0 ? import.meta.env.BASE_URL + "uploads/legacy/cfi-building.webp" : room.image} alt="" loading="lazy" /><span><strong>{room.floor || "Ground floor"}</strong><small>{["Competition teams", "Design and fabrication", "Robotics, computing and more"][index]}</small><span className="cfi-text-link">Tour this floor →</span></span>
         </Link>)}
       </div>

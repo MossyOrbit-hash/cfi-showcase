@@ -36,12 +36,28 @@ export const rooms = [
     intro: "Fly a seed-planting drone with Aero Club, build robots with iBot or spend an evening observing the sky with Horizon." },
 ];
 
-export const floors = ["Ground floor", "First floor", "Terrace"];
-export function tourPath(name) {
-  return name && name !== "Ground floor" && name !== teams[0].title ? "/tour?room=" + encodeURIComponent(name) : "/tour";
+// Match the site's room names and older tour URLs to the model's camera stops.
+const stopAliases = {
+  "ground-floor": "hall", "first-floor": "gallery-first", "more-clubs": "arrive",
+  lobby: "hall", media: "hall", "donor-wall": "hall", "wall-of-fame": "hall",
+  "globe-ground": "avishkar", raftaar: "raftar", abhudhay: "abhyuday",
+  pdc: "product-design", "3dp": "3d-printing", biotech: "igem", programming: "arrive",
+  ai: "clubs-terrace", math: "clubs-terrace", cysec: "clubs-terrace", horizon: "clubs-terrace", sahaay: "clubs-terrace",
+};
+
+export function tourStopId(name) {
+  const room = name?.trim().toLowerCase();
+  const club = committedClubs.find(item => item.title.toLowerCase() === room);
+  const id = club ? club.path.split("/").at(-1) : room?.replace(/\s+/g, "-");
+  return stopAliases[id] ?? id;
 }
 
-// A club without a confirmed room still has a stop, without assigning it a physical floor.
+export function tourPath(name) {
+  const stop = tourStopId(name);
+  return stop ? "/tour?stop=" + encodeURIComponent(stop) : "/tour";
+}
+
+// Profile and directory images for clubs without a group photo.
 const clubScenes = {
   envisage: "club-envisage-waterfall", electronics: "club-electronics-pcb2",
   ibot: "club-ibot-group3", horizon: "club-horizon-antenna", aero: "club-aero-build",
@@ -62,20 +78,4 @@ export function clubScene(club) {
   if (clubScenes[slug]) return legacy(clubScenes[slug] + ".webp");
   if (plates.includes(slug)) return import.meta.env.BASE_URL + "plates/" + slug + ".svg";
   return club.groupPhoto ? publicImage(club.groupPhoto) : legacy("cfi-building.webp");
-}
-
-export function tourStops(clubs) {
-  const stops = clubs.map(club => ({
-    title: club.title,
-    path: club.path,
-    floor: floors.includes(club.floor) && club.floor !== floors[0] ? club.floor : "More clubs",
-    intro: club.intro || club.description,
-    image: clubScene(club),
-    alt: club.category,
-  }));
-  return [...rooms.filter(room => !room.floor),
-    ...[...floors.slice(1), "More clubs"].flatMap(label => [
-      ...rooms.filter(room => room.floor === label && label === "Terrace"),
-      ...stops.filter(stop => stop.floor === label),
-    ])];
 }

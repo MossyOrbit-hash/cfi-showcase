@@ -1,5 +1,4 @@
 .cfi-header { position:fixed; inset:0 0 auto; z-index:1200; height:68px; display:flex; align-items:center; gap:clamp(15px,2vw,32px); padding-inline:4vw; background:#151514; color:#fffaf2; font-size:14px; }
-.cfi-header.over-scene { background:#151514dd; border-bottom:1px solid #ffffff30; }
 .cfi-header a { color:inherit; text-decoration:none; }
 .cfi-sign, .cfi-main-links, .cfi-actions { display:flex; align-items:center; gap:clamp(12px,1.65vw,26px); }
 .cfi-sign { margin-right:auto; white-space:nowrap; font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; }

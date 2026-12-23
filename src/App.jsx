@@ -1,6 +1,6 @@
 import "./App.css";
 import { BrowserRouter, Routes, Route, Outlet, Navigate, useLocation } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 
 import Landing from "./pages/Landing";
 import Events from "./pages/Events";
@@ -16,13 +16,14 @@ import destinations from "./data/destinations";
 import committedClubs from "./data/clubs.json";
 
 import TeamProfile from "./pages/TeamProfile";
-import CfiEnvironment from "./components/CfiEnvironment";
+import { openPart } from "./tour/openPart";
 import { teams } from "./data/workspaces";
 import teamProfiles from "./data/teamProfiles";
 
 import SiteFooter from "./components/SiteFooter";
 import Navbar from "./components/Navbar";
 
+const CfiTour = lazy(openPart(() => import("./tour/CfiTour")));
 
 function SiteLayout({ clubs }) {
   return (
@@ -69,9 +70,15 @@ function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
+        <Route path="/tour" element={
+          <main className="tour-page">
+            <Suspense fallback={<p role="status">Loading the 3D tour…</p>}>
+              <CfiTour />
+            </Suspense>
+          </main>
+        } />
         <Route element={<SiteLayout clubs={clubs} />}>
           <Route path="/" element={<HomeRoute />} />
-          <Route path="/tour" element={<CfiEnvironment />} />
           <Route path="/events" element={<Events />} />
           <Route path="/media" element={<MediaHub />} />
           <Route path="/admin" element={<Navigate to="/" replace />} />
